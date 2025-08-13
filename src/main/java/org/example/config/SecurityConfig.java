@@ -1,6 +1,7 @@
 package org.example.config;
 
 import lombok.RequiredArgsConstructor;
+import org.example.Service.UserFeignClient;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
@@ -36,7 +37,7 @@ public class SecurityConfig {
                 )
                 .authorizeHttpRequests(auth -> auth
 
-                        .requestMatchers("/api/auth/**", "/forgotPassword/**", "/userController/public/**").permitAll()
+                        .requestMatchers("/api/auth/**", "/forgotPassword/**", "/api/v1/userController/public/**").permitAll()
                         .requestMatchers("/userController/user/**").hasRole("USER")
                         .requestMatchers("/userController/admin/**").hasAnyRole("ADMIN")
                         .anyRequest().authenticated()

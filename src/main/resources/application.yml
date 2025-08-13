@@ -29,7 +29,7 @@ jwt:
     key: food_service
 
 server:
+  port: 8081
   error:
     include-message: always
-    include-exception: true
     include-binding-errors: always

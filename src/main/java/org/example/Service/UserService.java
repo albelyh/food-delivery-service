@@ -7,10 +7,12 @@ import org.example.dto.UserRequestDto;
 import org.example.dto.UserResponseDto;
 import org.springframework.data.domain.Page;
 
+import java.util.UUID;
+
 public interface UserService {
     UserResponseDto addUser(UserRequestDto userRequestDto);
 
-    UserResponseDto getUser(Long id);
+    UserResponseDto getUser(UUID id);
 
     Page<UserResponseDto> getAllUser(Integer page, Integer size, String sortField);
 
@@ -18,7 +20,7 @@ public interface UserService {
 
     UserResponseDto passwordUpdate(RequestUpdatePasswordDto dto);
 
-    void delete(Long id);
+    void delete(UUID id);
 
-    UserResponseDto changeRole(Long id, Role role);
+    UserResponseDto changeRole(UUID id, Role role);
 }

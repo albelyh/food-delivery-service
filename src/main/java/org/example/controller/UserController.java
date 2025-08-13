@@ -15,10 +15,12 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.UUID;
+
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/userController")
+@RequestMapping("/api/v1/userController")
 public class UserController {
     private final UserService userService;
 
@@ -38,18 +40,21 @@ public class UserController {
     }
 
     @DeleteMapping("/admin/id/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Void> delete(@PathVariable UUID id) {
+        userService.delete(id);
         return ResponseEntity.noContent().build();
     }
 
     @PatchMapping("/admin/changeRole/id/{id}/role/{role}")
-    public ResponseEntity<UserResponseDto> changeRole(@PathVariable Long id, @PathVariable Role role) {
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<UserResponseDto> changeRole(@PathVariable UUID id, @PathVariable Role role) {
         return ResponseEntity.ok(userService.changeRole(id, role));
     }
 
     @GetMapping("/admin/getUser/id/{id}")
     @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<UserResponseDto> getUser(@PathVariable Long id) {
+    public ResponseEntity<UserResponseDto> getUser(@PathVariable UUID id) {
         return ResponseEntity.ok(userService.getUser(id));
     }
 

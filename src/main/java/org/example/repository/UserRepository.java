@@ -7,12 +7,13 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 import java.util.Optional;
+import java.util.UUID;
 
 @Repository
-public interface UserRepository extends JpaRepository<User, Long> {
+public interface UserRepository extends JpaRepository<User, UUID> {
     Optional<User> findByEmail(String email);
 
-    Optional<User> findByPhone(Long phone);//для  нахождения юзера по телефону
+    Optional<User> findByPhone(String phone);//для  нахождения юзера по телефону
 
     @Transactional
     @Modifying
@@ -22,5 +23,5 @@ public interface UserRepository extends JpaRepository<User, Long> {
     @Transactional
     @Modifying
     @Query("update User u set u.password = ?2 where u.phone = ?1")
-    void updatePasswordByPhone(Long phone, String password);//для обновления пароля по телефону
+    void updatePasswordByPhone(String phone, String password);//для обновления пароля по телефону
 }

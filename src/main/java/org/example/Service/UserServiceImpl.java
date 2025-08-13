@@ -20,6 +20,8 @@ import org.springframework.data.domain.Sort;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.UUID;
+
 @Service
 @RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
@@ -27,6 +29,7 @@ public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
     private final ModelMapper modelMapper;
     private final PasswordEncoder passwordEncoder;
+    private final UserFeignClient feignClient;
 
 
     @Override
@@ -43,7 +46,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public UserResponseDto getUser(Long id) {
+    public UserResponseDto getUser(UUID id) {
         User findUser = userRepository.findById(id).
                 orElseThrow(() -> new UserNotFoundException("User with id " + id + " not found"));
         return convertToDto(findUser);
@@ -95,15 +98,17 @@ public class UserServiceImpl implements UserService {
 
     @Transactional
     @Override
-    public void delete(Long id) {
+    public void delete(UUID id) {
         User user = userRepository.findById(id).
                 orElseThrow(() -> new UserNotFoundException("User with id " + id + " not found"));
+        System.out.println("юзер найден");
         userRepository.delete(user);
+        feignClient.delete(id);
     }
 
     @Override
     @Transactional
-    public UserResponseDto changeRole(Long id, Role role) {
+    public UserResponseDto changeRole(UUID id, Role role) {
         User findUser = userRepository.findById(id).
                 orElseThrow(() -> new UserNotFoundException("User with id " + id + " not found"));
         findUser.setRole(role);
