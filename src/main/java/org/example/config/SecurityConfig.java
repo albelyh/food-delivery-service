@@ -37,9 +37,9 @@ public class SecurityConfig {
                 )
                 .authorizeHttpRequests(auth -> auth
 
-                        .requestMatchers("/api/auth/**", "/forgotPassword/**", "/api/v1/userController/public/**").permitAll()
-                        .requestMatchers("/userController/user/**").hasRole("USER")
-                        .requestMatchers("/userController/admin/**").hasAnyRole("ADMIN")
+                        .requestMatchers("/api/auth/**", "/api/v1/forgotPassword/**", "/api/v1/userController/public/**").permitAll()
+                        .requestMatchers("/api/v1/userController/user/**").hasRole("USER")
+                        .requestMatchers("/api/v1/userController/admin/**").hasAnyRole("ADMIN")
                         .anyRequest().authenticated()
                 )
                 .httpBasic()
