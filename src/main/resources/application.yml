@@ -11,13 +11,13 @@ spring:
       ddl-auto: update
     properties:
       hibernate:
-        default_schema: spring_repo
-
-  #отвечает за настройку отображения информации об ошибках в HTTP-ответах Spring Boot
+        default_schema: food_service
+#  security:
+#    oauth2:
+#      resourceserver:
+#        jwt:
+#          secret: food_service
+#jwt:
+#  secret: food_service
 server:
-  error:
-    include-message: always
-    include-exception: true
-
-    include-binding-errors: always
-
+  port: 8083
