@@ -11,13 +11,25 @@ spring:
       ddl-auto: update
     properties:
       hibernate:
-        default_schema: spring_repo
+        default_schema: food_service
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: belyh2417@gmail.com
+    password: zwkd wnlz xwwp ldop
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
 
-  #отвечает за настройку отображения информации об ошибках в HTTP-ответах Spring Boot
+jwt:
+  security:
+    key: food_service
+
 server:
+  port: 8081
   error:
     include-message: always
-    include-exception: true
-
     include-binding-errors: always
-

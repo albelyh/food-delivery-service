@@ -1,0 +1,11 @@
+package org.example.Exception;
+
+import org.springframework.http.HttpStatus;
+
+public class UserNotFoundException extends ApiException {
+
+    public UserNotFoundException(String message) {
+        super(message, HttpStatus.NOT_FOUND,"NOT_FOUND");
+    }
+
+}
